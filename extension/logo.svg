@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <title>Screenshot search</title>
+  <rect width="32" height="32" rx="8" fill="#3a42c5"/>
+  <rect x="5.5" y="6.5" width="14" height="11" rx="2" fill="#ffffff"/>
+  <path d="M8 10h9.2M8 13h6.2" stroke="#c9cdf6" stroke-width="1.35" stroke-linecap="round"/>
+  <circle cx="19.6" cy="19.6" r="4.15" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path d="M22.7 22.7L26.4 26.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Search your screenshots by the text in them. Runs entirely in this extension. Nothing is uploaded, and there is no tracking.">
+  <title>Screenshot Search</title>
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to search</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#top">
+        <img src="logo.svg" width="32" height="32" alt="">
+        <span>Screenshot Search</span>
+      </a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch color theme"></button>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Find a screenshot by the words in it.</h1>
+      <h2 class="sr-only">How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Add your images</h3>
+          <p>Drop pictures, pick files, or choose a whole folder, including subfolders.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>Read the text here</h3>
+          <p>Text is read in this extension, in the languages you choose. You can watch the count and cancel.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Search as you type</h3>
+          <p>Matching words are highlighted. Accents are ignored. A close spelling is labeled.</p>
+        </li>
+      </ol>
+      <p class="privacy-note">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.2 5 6v5.2c0 4.3 2.8 7.4 7 8.6 4.2-1.2 7-4.3 7-8.6V6l-7-2.8z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12.1l2 2 4-4.2"/>
+        </svg>
+        <span><strong>Runs entirely in this extension:</strong> nothing is uploaded, no tracking, no network.</span>
+      </p>
+    </section>
+
+    <section id="app" class="app-panel" aria-labelledby="app-title">
+      <div class="app-head">
+        <h2 id="app-title"><label for="query">Search the text in your screenshots</label></h2>
+        <p id="index-count" class="count-pill">No screenshots indexed yet</p>
+      </div>
+
+      <form id="search-form" role="search">
+        <div class="search-control">
+          <svg class="search-glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="query" name="query" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Words to find" enterkeyhint="search">
+        </div>
+      </form>
+      <p class="kbd-hint hint">Press <kbd>/</kbd> to search.</p>
+
+      <div class="actions">
+        <button type="button" id="choose-folder" class="primary">Choose folder</button>
+        <button type="button" id="rescan-folder">Rescan folder</button>
+        <label id="file-label" class="file-button">
+          Add files
+          <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple>
+        </label>
+        <button type="button" id="clear">Clear index</button>
+      </div>
+      <input id="folder-input" class="offscreen-input" type="file" webkitdirectory directory multiple>
+      <p class="hint" id="folder-hint">Choose a folder, including subfolders. Picking it again skips pictures already indexed with the same name, size, and last modified time.</p>
+      <fieldset class="lang-picker" id="lang-picker" aria-describedby="lang-hint">
+        <legend>Languages to read</legend>
+        <div class="lang-options">
+          <label><input type="checkbox" name="ocr-lang" value="eng" checked> English</label>
+          <label><input type="checkbox" name="ocr-lang" value="spa"> Spanish</label>
+          <label><input type="checkbox" name="ocr-lang" value="fra"> French</label>
+          <label><input type="checkbox" name="ocr-lang" value="por"> Portuguese</label>
+          <label><input type="checkbox" name="ocr-lang" value="deu"> German</label>
+        </div>
+      </fieldset>
+      <p class="hint" id="lang-hint">Reading English. Spanish, French, Portuguese, and German stay unloaded until you check them. Those files are already in this extension and load only when you index with them on. Nothing is downloaded.</p>
+      <p class="hint">An index holds about 2,000 images. A word of four letters or more can be off by one character, and accents are ignored, so cafe finds café. Only a small thumbnail and the text are saved in this extension. The original is opened from the file when it is still available.</p>
+
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Drop images here, or press Enter to choose files">
+        <p>Drop images here</p>
+      </div>
+
+      <section id="progress-section" class="progress" hidden>
+        <div class="progress-top">
+          <p id="progress-label">Loading the text reader…</p>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+        <div
+          id="progress"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-labelledby="progress-label"
+        >
+          <div id="progress-bar"></div>
+        </div>
+      </section>
+
+      <p id="notice" class="notice" hidden></p>
+      <p id="live" class="sr-only" aria-live="polite"></p>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="empty" class="empty" data-state="start">
+        <div class="empty-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32">
+            <rect x="3" y="4" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M6.2 8.2h10M6.2 11.4h6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="20.2" cy="20.2" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M23.5 23.5 28 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p id="empty-message">Choose a folder of screenshots, or add images, to search the words in them.</p>
+      </div>
+      <ul id="results" class="grid"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Saved text and thumbnails stay in this extension.</p>
+      <nav aria-label="Project">
+        <a href="https://github.com/NoHateNate/screenshot-search-extension">Extension source</a>
+        <a href="https://github.com/NoHateNate/screenshot-search">Web app</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <p id="viewer-title"></p>
+      <div class="viewer-actions">
+        <button type="button" id="viewer-delete">Delete</button>
+        <button type="button" id="viewer-close" class="primary">Close</button>
+      </div>
+    </div>
+    <img id="viewer-img" alt="">
+    <p id="viewer-text"></p>
+    <p id="viewer-note" class="hint" hidden></p>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">This extension needs JavaScript. Nothing is sent to a server.</p>
+  </noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
