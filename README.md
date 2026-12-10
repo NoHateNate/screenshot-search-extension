@@ -41,7 +41,7 @@ A push of a version tag (`v1.0.0`) builds two zips and attaches them to the Rele
 
 A temporary add-on is removed when Firefox closes. A permanent install needs a signed build. Signing is done by Mozilla when the add-on is published (coming soon). This repository does not create a signed `.xpi`.
 
-The Firefox id in the manifest is the placeholder `screenshot-search-extension@example-addon`. It is not a personal address. Replace it with the id from the Add-ons developer site before a store submission if Mozilla assigns a different one.
+The Firefox add-on id is `screenshot-search@nohatenate`. It is an id, not an email address.
 
 ## Use the app
 
