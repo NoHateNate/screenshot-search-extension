@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Firefox and Edge zips
+        run: npm run build
+
+      - name: Lint the Firefox package
+        run: npx --yes web-ext@8 lint --source-dir dist/firefox
+
+      - name: Upload the zips
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-search-zips
+          path: dist/*.zip
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+{
+  "name": "screenshot-search-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test extension/*.test.js",
+    "build": "node scripts/build.mjs"
+  }
+}

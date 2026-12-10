@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Firefox and Edge zips
+        run: npm run build
+
+      - name: Lint the Firefox package
+        run: npx --yes web-ext@8 lint --source-dir dist/firefox
+
+      - name: Attach both zips to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(cat <<'EOF'
+          Offline builds of Screenshot Search.
+
+          - `screenshot-search-firefox.zip` — unzip and load as a temporary add-on, or use the signed build once it is published.
+          - `screenshot-search-edge.zip` — unzip and load unpacked in Edge.
+
+          Install steps are in the README. These zips do not phone home.
+          EOF
+          )
+          gh release create "$GITHUB_REF_NAME" \
+            dist/screenshot-search-firefox.zip \
+            dist/screenshot-search-edge.zip \
+            --title "Screenshot Search ${GITHUB_REF_NAME}" \
+            --notes "$notes"
