@@ -28,7 +28,7 @@ test("the Firefox manifest uses a generic extension id", () => {
   const firefox = manifest("manifest.firefox.json");
   assert.equal(
     firefox.browser_specific_settings.gecko.id,
-    "screenshot-search-extension@example-addon",
+    "screenshot-search@nohatenate",
   );
   assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions.required, ["none"]);
   const edge = manifest("manifest.edge.json");

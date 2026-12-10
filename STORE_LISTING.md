@@ -1,6 +1,6 @@
 # Store listing
 
-Copy for the Firefox Add-ons and Edge Add-ons listings. Both stores are **coming soon**. Do not submit this until the Firefox id is confirmed for that listing. The id in the package is the placeholder `screenshot-search-extension@example-addon`.
+Copy for the Firefox Add-ons and Edge Add-ons listings. Both stores are **coming soon**. The Firefox add-on id is `screenshot-search@nohatenate`.
 
 Suggested category: Productivity.
 

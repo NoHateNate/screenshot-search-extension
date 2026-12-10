@@ -5,7 +5,7 @@
   "description": "Search the text inside your screenshots and photos. Private, offline, and on your device.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "screenshot-search-extension@example-addon",
+      "id": "screenshot-search@nohatenate",
       "strict_min_version": "115.0",
       "data_collection_permissions": {
         "required": ["none"]
