@@ -42,8 +42,16 @@ jobs:
           Install steps are in the README. These zips do not phone home.
           EOF
           )
-          gh release create "$GITHUB_REF_NAME" \
-            dist/screenshot-search-firefox.zip \
-            dist/screenshot-search-edge.zip \
-            --title "Screenshot Search ${GITHUB_REF_NAME}" \
-            --notes "$notes"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            # A release made by hand already exists. Refresh its zips.
+            gh release upload "$GITHUB_REF_NAME" \
+              dist/screenshot-search-firefox.zip \
+              dist/screenshot-search-edge.zip \
+              --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              dist/screenshot-search-firefox.zip \
+              dist/screenshot-search-edge.zip \
+              --title "Screenshot Search ${GITHUB_REF_NAME}" \
+              --notes "$notes"
+          fi

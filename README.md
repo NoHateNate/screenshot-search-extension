@@ -17,8 +17,9 @@ It is a Manifest V3 extension for Firefox and Microsoft Edge, built from the [Sc
 
 Store listings are not published yet.
 
-- **Firefox Add-ons:** coming soon.
+- **Firefox Add-ons:** coming soon. For now, use the zip from the [releases page](https://github.com/NoHateNate/screenshot-search-extension/releases). <!-- TODO: after Mozilla approves the add-on, swap this for https://addons.mozilla.org/en-US/firefox/addon/screenshot-search/ -->
 - **Edge Add-ons:** coming soon.
+- **Computer or Android, no extension:** the [web app](https://nohatenate.github.io/screenshot-search/) installs as a desktop app and has an Android APK. See its Download section.
 
 ### From a GitHub Release
 
