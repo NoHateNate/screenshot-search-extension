@@ -1,6 +1,6 @@
 # Store listing
 
-Copy for the Firefox Add-ons and Edge Add-ons listings. Both stores are **coming soon**. The Firefox add-on id is `screenshot-search@nohatenate`.
+Copy for the Firefox Add-ons and Edge Add-ons listings. Firefox Add-ons is live: [Install Screenshot Search](https://addons.mozilla.org/addon/screenshot-search/). Edge Add-ons is **coming soon**. The Firefox add-on id is `screenshot-search@nohatenate`.
 
 Suggested category: Productivity.
 
