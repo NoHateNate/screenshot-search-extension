@@ -15,9 +15,7 @@ It is a Manifest V3 extension for Firefox and Microsoft Edge, built from the [Sc
 
 ## Install
 
-Store listings are not published yet.
-
-- **Firefox Add-ons:** coming soon. For now, use the zip from the [releases page](https://github.com/NoHateNate/screenshot-search-extension/releases). <!-- TODO: after Mozilla approves the add-on, swap this for https://addons.mozilla.org/en-US/firefox/addon/screenshot-search/ -->
+- **Firefox Add-ons:** [Install Screenshot Search](https://addons.mozilla.org/addon/screenshot-search/).
 - **Edge Add-ons:** coming soon.
 - **Computer or Android, no extension:** the [web app](https://nohatenate.github.io/screenshot-search/) installs as a desktop app and has an Android APK. See its Download section.
 
@@ -40,7 +38,7 @@ A push of a version tag (`v1.0.0`) builds two zips and attaches them to the Rele
 3. Choose **Load Temporary Add-on** and select the unzipped `manifest.json`.
 4. Click the toolbar icon. The app opens in its own tab.
 
-A temporary add-on is removed when Firefox closes. A permanent install needs a signed build. Signing is done by Mozilla when the add-on is published (coming soon). This repository does not create a signed `.xpi`.
+A temporary add-on is removed when Firefox closes. A permanent install is the signed build on [Firefox Add-ons](https://addons.mozilla.org/addon/screenshot-search/). Mozilla signs that build. This repository does not create a signed `.xpi`.
 
 The Firefox add-on id is `screenshot-search@nohatenate`. It is an id, not an email address.
 

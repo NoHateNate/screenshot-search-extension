@@ -36,7 +36,7 @@ jobs:
           notes=$(cat <<'EOF'
           Offline builds of Screenshot Search.
 
-          - `screenshot-search-firefox.zip` — unzip and load as a temporary add-on, or use the signed build once it is published.
+          - `screenshot-search-firefox.zip` — unzip and load as a temporary add-on, or install the signed build from https://addons.mozilla.org/addon/screenshot-search/.
           - `screenshot-search-edge.zip` — unzip and load unpacked in Edge.
 
           Install steps are in the README. These zips do not phone home.
