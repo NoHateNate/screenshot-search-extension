@@ -3,7 +3,8 @@
    Tool layout stays in the tool's own stylesheet.
    Tokens cover color, space, radius, shadow, and type.
    A button with data-theme-toggle switches light and dark.
-   The choice is stored in localStorage under the key "theme". */
+   The choice is stored in localStorage under the key "theme".
+   Dark mode is a near-black field with a purple glow across the top. */
 
 @font-face {
   font-family: "Inter";
@@ -68,52 +69,61 @@
   --page-gutter: 1.25rem;
   --header-height: 4rem;
   --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M14.6 3.1a8.4 8.4 0 1 0 6.4 13.4A7.1 7.1 0 0 1 14.6 3.1z'/%3E%3C/svg%3E");
+  --page-glow: none;
+  --header-border: var(--color-line);
+  --shadow-accent: var(--shadow-sm);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #101218;
-  --color-surface: #1a1d27;
-  --color-ink: #f4f6fb;
-  --color-muted: #b6becc;
-  --color-line: #323746;
-  --color-accent: #c5c8ff;
-  --color-accent-hover: #d7d9ff;
-  --color-on-accent: #171933;
-  --color-accent-soft: #2c3054;
-  --color-danger: #ffb4bc;
-  --color-danger-soft: #3d242b;
-  --color-badge-bg: #2c3054;
-  --color-badge-ink: #e0e3ff;
-  --color-focus: #d7d9ff;
-  --color-overlay: rgba(6, 7, 12, 0.72);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --color-bg: #07060b;
+  --color-surface: #1c1926;
+  --color-ink: #f6f4fb;
+  --color-muted: #c4bdd2;
+  --color-line: #8b84a3;
+  --color-accent: #c6c4ff;
+  --color-accent-hover: #d8d6ff;
+  --color-on-accent: #1a1733;
+  --color-accent-soft: #322c4e;
+  --color-danger: #ffb7c3;
+  --color-danger-soft: #4a2832;
+  --color-badge-bg: #3a3158;
+  --color-badge-ink: #eee9ff;
+  --color-focus: #c6c4ff;
+  --color-overlay: rgba(5, 4, 10, 0.78);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-accent: 0 8px 28px rgba(124, 92, 255, 0.35);
+  --page-glow: radial-gradient(ellipse 130% 78% at 50% -8%, rgba(196, 120, 255, 0.72) 0%, rgba(139, 70, 230, 0.38) 36%, rgba(88, 40, 170, 0.12) 62%, transparent 78%), radial-gradient(ellipse 62% 46% at 6% 0%, rgba(110, 120, 255, 0.36) 0%, transparent 72%), radial-gradient(ellipse 54% 40% at 98% 0%, rgba(210, 140, 255, 0.3) 0%, transparent 70%);
+  --header-border: color-mix(in srgb, var(--color-line) 55%, transparent);
   --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23000'/%3E%3Cpath stroke='%23000' stroke-width='2' stroke-linecap='round' d='M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #101218;
-    --color-surface: #1a1d27;
-    --color-ink: #f4f6fb;
-    --color-muted: #b6becc;
-    --color-line: #323746;
-    --color-accent: #c5c8ff;
-    --color-accent-hover: #d7d9ff;
-    --color-on-accent: #171933;
-    --color-accent-soft: #2c3054;
-    --color-danger: #ffb4bc;
-    --color-danger-soft: #3d242b;
-    --color-badge-bg: #2c3054;
-    --color-badge-ink: #e0e3ff;
-    --color-focus: #d7d9ff;
-    --color-overlay: rgba(6, 7, 12, 0.72);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+    --color-bg: #07060b;
+    --color-surface: #1c1926;
+    --color-ink: #f6f4fb;
+    --color-muted: #c4bdd2;
+    --color-line: #8b84a3;
+    --color-accent: #c6c4ff;
+    --color-accent-hover: #d8d6ff;
+    --color-on-accent: #1a1733;
+    --color-accent-soft: #322c4e;
+    --color-danger: #ffb7c3;
+    --color-danger-soft: #4a2832;
+    --color-badge-bg: #3a3158;
+    --color-badge-ink: #eee9ff;
+    --color-focus: #c6c4ff;
+    --color-overlay: rgba(5, 4, 10, 0.78);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+    --shadow-accent: 0 8px 28px rgba(124, 92, 255, 0.35);
+    --page-glow: radial-gradient(ellipse 130% 78% at 50% -8%, rgba(196, 120, 255, 0.72) 0%, rgba(139, 70, 230, 0.38) 36%, rgba(88, 40, 170, 0.12) 62%, transparent 78%), radial-gradient(ellipse 62% 46% at 6% 0%, rgba(110, 120, 255, 0.36) 0%, transparent 72%), radial-gradient(ellipse 54% 40% at 98% 0%, rgba(210, 140, 255, 0.3) 0%, transparent 70%);
+    --header-border: color-mix(in srgb, var(--color-line) 55%, transparent);
     --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23000'/%3E%3Cpath stroke='%23000' stroke-width='2' stroke-linecap='round' d='M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6'/%3E%3C/svg%3E");
   }
 }
@@ -127,14 +137,16 @@
 }
 
 html {
-  background: var(--color-bg);
+  background-color: var(--color-bg);
 }
 
 body {
+  position: relative;
+  z-index: 0;
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--color-bg);
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-md);
@@ -146,7 +158,20 @@ body {
     env(safe-area-inset-right)
     env(safe-area-inset-bottom)
     env(safe-area-inset-left);
-  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+  transition: color var(--duration) var(--ease);
+}
+
+/* Fixed to the viewport, so the glow stays at the top while a long page scrolls on the dark field. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--color-bg);
+  background-image: var(--page-glow);
+  background-repeat: no-repeat;
+  transition: background-color var(--duration) var(--ease);
 }
 
 h1,
@@ -248,8 +273,11 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-bg);
+  background-image: var(--page-glow);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  border-bottom: 1px solid var(--header-border);
 }
 
 .site-header-inner {
@@ -355,6 +383,7 @@ button:hover,
   border-color: transparent;
   color: var(--color-on-accent);
   font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-accent);
 }
 
 .primary:hover,
