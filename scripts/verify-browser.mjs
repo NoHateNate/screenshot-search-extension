@@ -124,7 +124,7 @@ const chrome = spawn(
     "--use-gl=angle",
     "--use-angle=swiftshader-webgl",
     "--force-device-scale-factor=1",
-    "--window-size=1280,900",
+    "--window-size=1280,1100",
     `--remote-debugging-port=${port}`,
     "about:blank",
   ],
@@ -194,10 +194,14 @@ try {
   }
   await cdp.send("Emulation.setDeviceMetricsOverride", {
     width: 1280,
-    height: 900,
+    height: 1100,
     deviceScaleFactor: 1,
     mobile: false,
   });
+  await cdp.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-color-scheme", value: "dark" }],
+  });
+  await sleep(200);
   await shot(cdp, "01-empty.png");
 
   const doc = await cdp.send("DOM.getDocument", { depth: -1, pierce: true });
