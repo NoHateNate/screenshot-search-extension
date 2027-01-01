@@ -4,7 +4,7 @@
    Tokens cover color, space, radius, shadow, and type.
    A button with data-theme-toggle switches light and dark.
    The choice is stored in localStorage under the key "theme".
-   Dark mode is a near-black field with a purple glow across the top. */
+   Dark mode is a near-black field with a thermal glow band from the brand art. */
 
 @font-face {
   font-family: "Inter";
@@ -17,21 +17,25 @@
 
 :root {
   color-scheme: light;
-  --color-bg: #f4f6fb;
-  --color-surface: #ffffff;
-  --color-ink: #171a21;
-  --color-muted: #4d5566;
-  --color-line: #e1e5ef;
-  --color-accent: #3a42c5;
-  --color-accent-hover: #2f36a8;
-  --color-on-accent: #ffffff;
-  --color-accent-soft: #e8eaff;
+  --color-bg: #fff6ec;
+  --color-surface: #fffcf8;
+  --color-ink: #1a0b14;
+  --color-muted: #5a3040;
+  --color-line: #d8c4dc;
+  --color-accent: #9e2414;
+  --color-accent-hover: #7a1c10;
+  --color-on-accent: #fff8f0;
+  --color-accent-soft: #f8dde8;
   --color-danger: #9e1c2b;
-  --color-danger-soft: #fdecef;
-  --color-badge-bg: #e4e7ff;
-  --color-badge-ink: #2a318f;
-  --color-focus: #3a42c5;
-  --color-overlay: rgba(17, 19, 28, 0.62);
+  --color-danger-soft: #fde8ec;
+  --color-badge-bg: #f3d4e4;
+  --color-badge-ink: #7a1848;
+  --color-focus: #9e2414;
+  --color-primary: #e67422;
+  --color-primary-hover: #de5a27;
+  --color-on-primary: #0b061d;
+  --color-secondary: #a31f3a;
+  --color-overlay: rgba(26, 11, 20, 0.62);
   --shadow-sm: 0 1px 2px rgba(23, 26, 33, 0.06);
   --shadow-md: 0 10px 30px rgba(23, 26, 33, 0.08);
   --shadow-lg: 0 24px 60px rgba(23, 26, 33, 0.16);
@@ -71,59 +75,70 @@
   --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M14.6 3.1a8.4 8.4 0 1 0 6.4 13.4A7.1 7.1 0 0 1 14.6 3.1z'/%3E%3C/svg%3E");
   --page-glow: none;
   --header-border: var(--color-line);
-  --shadow-accent: var(--shadow-sm);
+  --shadow-accent: 0 8px 22px rgba(230, 116, 34, 0.28);
+  --glow-band: url("glow-header.png");
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #07060b;
-  --color-surface: #1c1926;
-  --color-ink: #f6f4fb;
-  --color-muted: #c4bdd2;
-  --color-line: #8b84a3;
-  --color-accent: #c6c4ff;
-  --color-accent-hover: #d8d6ff;
-  --color-on-accent: #1a1733;
-  --color-accent-soft: #322c4e;
-  --color-danger: #ffb7c3;
-  --color-danger-soft: #4a2832;
-  --color-badge-bg: #3a3158;
-  --color-badge-ink: #eee9ff;
-  --color-focus: #c6c4ff;
-  --color-overlay: rgba(5, 4, 10, 0.78);
+  --color-bg: #0b061d;
+  --color-surface: #160c28;
+  --color-ink: #fff6e4;
+  --color-muted: #dcc8f0;
+  --color-line: #7a5a9a;
+  --color-accent: #ffc93c;
+  --color-accent-hover: #ffe27a;
+  --color-on-accent: #0b061d;
+  --color-accent-soft: #3a1848;
+  --color-danger: #ff9bb0;
+  --color-danger-soft: #4a1830;
+  --color-badge-bg: #4a2048;
+  --color-badge-ink: #ffe27a;
+  --color-focus: #ffc93c;
+  --color-primary: #ffc93c;
+  --color-primary-hover: #ffe27a;
+  --color-on-primary: #0b061d;
+  --color-secondary: #ff8ab8;
+  --color-overlay: rgba(11, 6, 29, 0.78);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
-  --shadow-accent: 0 8px 28px rgba(124, 92, 255, 0.35);
-  --page-glow: radial-gradient(ellipse 130% 78% at 50% -8%, rgba(196, 120, 255, 0.72) 0%, rgba(139, 70, 230, 0.38) 36%, rgba(88, 40, 170, 0.12) 62%, transparent 78%), radial-gradient(ellipse 62% 46% at 6% 0%, rgba(110, 120, 255, 0.36) 0%, transparent 72%), radial-gradient(ellipse 54% 40% at 98% 0%, rgba(210, 140, 255, 0.3) 0%, transparent 70%);
+  --shadow-accent: 0 8px 28px rgba(255, 201, 60, 0.28);
+  --page-glow: none;
   --header-border: color-mix(in srgb, var(--color-line) 55%, transparent);
+  --glow-band: url("glow-header.png");
   --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23000'/%3E%3Cpath stroke='%23000' stroke-width='2' stroke-linecap='round' d='M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #07060b;
-    --color-surface: #1c1926;
-    --color-ink: #f6f4fb;
-    --color-muted: #c4bdd2;
-    --color-line: #8b84a3;
-    --color-accent: #c6c4ff;
-    --color-accent-hover: #d8d6ff;
-    --color-on-accent: #1a1733;
-    --color-accent-soft: #322c4e;
-    --color-danger: #ffb7c3;
-    --color-danger-soft: #4a2832;
-    --color-badge-bg: #3a3158;
-    --color-badge-ink: #eee9ff;
-    --color-focus: #c6c4ff;
-    --color-overlay: rgba(5, 4, 10, 0.78);
+    --color-bg: #0b061d;
+    --color-surface: #160c28;
+    --color-ink: #fff6e4;
+    --color-muted: #dcc8f0;
+    --color-line: #7a5a9a;
+    --color-accent: #ffc93c;
+    --color-accent-hover: #ffe27a;
+    --color-on-accent: #0b061d;
+    --color-accent-soft: #3a1848;
+    --color-danger: #ff9bb0;
+    --color-danger-soft: #4a1830;
+    --color-badge-bg: #4a2048;
+    --color-badge-ink: #ffe27a;
+    --color-focus: #ffc93c;
+    --color-primary: #ffc93c;
+    --color-primary-hover: #ffe27a;
+    --color-on-primary: #0b061d;
+    --color-secondary: #ff8ab8;
+    --color-overlay: rgba(11, 6, 29, 0.78);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
     --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
-    --shadow-accent: 0 8px 28px rgba(124, 92, 255, 0.35);
-    --page-glow: radial-gradient(ellipse 130% 78% at 50% -8%, rgba(196, 120, 255, 0.72) 0%, rgba(139, 70, 230, 0.38) 36%, rgba(88, 40, 170, 0.12) 62%, transparent 78%), radial-gradient(ellipse 62% 46% at 6% 0%, rgba(110, 120, 255, 0.36) 0%, transparent 72%), radial-gradient(ellipse 54% 40% at 98% 0%, rgba(210, 140, 255, 0.3) 0%, transparent 70%);
+    --shadow-accent: 0 8px 28px rgba(255, 201, 60, 0.28);
+    --page-glow: none;
     --header-border: color-mix(in srgb, var(--color-line) 55%, transparent);
+    --glow-band: url("glow-header.png");
     --theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23000'/%3E%3Cpath stroke='%23000' stroke-width='2' stroke-linecap='round' d='M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6'/%3E%3C/svg%3E");
   }
 }
@@ -161,7 +176,6 @@ body {
   transition: color var(--duration) var(--ease);
 }
 
-/* Fixed to the viewport, so the glow stays at the top while a long page scrolls on the dark field. */
 body::before {
   content: "";
   position: fixed;
@@ -169,9 +183,16 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-color: var(--color-bg);
-  background-image: var(--page-glow);
-  background-repeat: no-repeat;
   transition: background-color var(--duration) var(--ease);
+}
+
+.glow-band {
+  height: clamp(5.5rem, 14vw, 8.5rem);
+  background-color: var(--color-bg);
+  background-image: var(--glow-band);
+  background-repeat: no-repeat;
+  background-position: center 42%;
+  background-size: cover;
 }
 
 h1,
@@ -274,9 +295,6 @@ a:hover {
   top: 0;
   z-index: 20;
   background-color: var(--color-bg);
-  background-image: var(--page-glow);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   border-bottom: 1px solid var(--header-border);
 }
 
@@ -379,18 +397,18 @@ button:hover,
 
 .primary,
 .btn-primary {
-  background: var(--color-accent);
+  background: var(--color-primary);
   border-color: transparent;
-  color: var(--color-on-accent);
+  color: var(--color-on-primary);
   font-weight: var(--weight-semibold);
   box-shadow: var(--shadow-accent);
 }
 
 .primary:hover,
 .btn-primary:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-primary-hover);
   border-color: transparent;
-  color: var(--color-on-accent);
+  color: var(--color-on-primary);
 }
 
 button:disabled,
@@ -419,6 +437,12 @@ input {
 textarea {
   padding: var(--space-3) var(--space-4);
   line-height: var(--leading-body);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-focus);
 }
 
 input::placeholder,

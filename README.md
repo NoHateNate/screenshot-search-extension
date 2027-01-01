@@ -1,5 +1,7 @@
 # Screenshot Search
 
+![Screenshot Search](docs/banner.png)
+
 Search the text inside your screenshots and photos from the browser toolbar. The extension reads text on your device, keeps a small thumbnail and the extracted words in the browser, and finds them as you type. It works offline. Nothing is uploaded.
 
 It is a Manifest V3 extension for Firefox and Microsoft Edge, built from the [Screenshot Search](https://github.com/NoHateNate/screenshot-search) web app. Chrome can load the Edge package too. This project is not published to the Chrome Web Store.
@@ -68,7 +70,7 @@ npm run build
 - `dist/firefox/` and `dist/screenshot-search-firefox.zip`
 - `dist/edge/` and `dist/screenshot-search-edge.zip`
 
-Both zips are about 6.9 MiB. English is included, and so are Spanish, French, Portuguese, and German. The OCR engine is the single relaxed-SIMD LSTM build of tesseract.js 7, which current Firefox and Edge use. Firefox 115 or newer and Edge/Chromium 114 or newer are required.
+Both zips are about 7.6 MiB. English is included, and so are Spanish, French, Portuguese, and German. The OCR engine is the single relaxed-SIMD LSTM build of tesseract.js 7, which current Firefox and Edge use. Firefox 115 or newer and Edge/Chromium 114 or newer are required.
 
 Check the Firefox package with [web-ext](https://github.com/mozilla/web-ext):
 
